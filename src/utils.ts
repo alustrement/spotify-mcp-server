@@ -9,7 +9,12 @@ import open from 'open';
 import { getSpotifyRequestToken } from './request-context.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CONFIG_FILE = path.join(__dirname, '../spotify-config.json');
+// SPOTIFY_CONFIG_FILE lets containers keep the config (and the refreshed
+// tokens) on a mounted directory. Token refresh replaces the file with an
+// atomic rename, which fails on a single-file bind mount.
+const CONFIG_FILE = process.env.SPOTIFY_CONFIG_FILE
+  ? path.resolve(process.env.SPOTIFY_CONFIG_FILE)
+  : path.join(__dirname, '../spotify-config.json');
 
 /**
  * The full scope set the tool surface actually needs. Used by the local

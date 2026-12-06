@@ -436,7 +436,7 @@ The server uses stdio by default. To run one long-lived process that several MCP
 MCP_TRANSPORT=http MCP_HTTP_PORT=3000 node path/to/spotify-mcp-server/build/index.js
 ```
 
-Clients then connect to `http://127.0.0.1:3000/mcp`. `MCP_HTTP_PORT` defaults to `3000` and `MCP_HTTP_HOST` to `127.0.0.1`. On a loopback address, requests whose `Host` or `Origin` header names anything other than `localhost`, `127.0.0.1`, `[::1]`, `MCP_HTTP_HOST` or the bound address are rejected to prevent DNS rebinding. The endpoint has no authentication, so only bind another address behind something that provides it.
+Clients then connect to `http://127.0.0.1:3000/mcp`. In this mode the server still reads `spotify-config.json` and refreshes its tokens. Set `SPOTIFY_CONFIG_FILE` to keep that file elsewhere, for example on a mounted volume in Docker: mount a directory rather than the file itself, because the token refresh replaces the file atomically. `MCP_HTTP_PORT` defaults to `3000` and `MCP_HTTP_HOST` to `127.0.0.1`. On a loopback address, requests whose `Host` or `Origin` header names anything other than `localhost`, `127.0.0.1`, `[::1]`, `MCP_HTTP_HOST` or the bound address are rejected to prevent DNS rebinding. The endpoint has no authentication, so only bind another address behind something that provides it.
 
 ### OAuth (MCPHub and other OAuth-capable clients)
 
